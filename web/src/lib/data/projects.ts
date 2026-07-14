@@ -318,8 +318,9 @@ export const projects: Project[] = [
 	{
 		id: 'rocketh',
 		name: 'rocketh',
-		title: 'A framework-agnostic smart contract deployment system for Ethereum-compatible ne…',
-		description: 'A framework-agnostic smart contract deployment system for Ethereum-compatible networks.',
+		title: 'A framework-agnostic smart contract deployment system for Ethereum',
+		description:
+			'A framework-agnostic deployment system for Ethereum-compatible networks: write deploy scripts once and run them anywhere (including in the browser), with deterministic CREATE2 / CREATE3 deployments and no lock-in to a single dev toolchain.',
 		url: 'https://www.npmjs.com/package/rocketh',
 		sourcecode: 'https://github.com/wighawag/rocketh',
 		tags: ['library', 'web3'],
@@ -366,8 +367,9 @@ export const projects: Project[] = [
 	{
 		id: 'pwag',
 		name: 'pwag',
-		title: 'CLI tool to generate a set of favicons and a web manifest for pwa.',
-		description: 'CLI tool to generate a set of favicons and a web manifest for pwa.',
+		title: 'Generate an optimized set of favicons and a PWA web manifest',
+		description:
+			'A CLI that generates an optimized, deliberately small set of favicons and a web manifest from a single input image and a config file, following modern favicon best practice, and can optionally inject the matching PWA meta tags into your HTML.',
 		url: 'https://www.npmjs.com/package/pwag',
 		sourcecode: 'https://github.com/wighawag/pwag',
 		tags: ['library', 'web'],
@@ -375,8 +377,9 @@ export const projects: Project[] = [
 	{
 		id: 'set-defaults',
 		name: 'set-defaults',
-		title: 'copy default files to their actual file name',
-		description: 'copy default files to their actual file name',
+		title: 'Copy checked-in default files to their real, git-ignored names',
+		description:
+			'A small helper that copies committed default files (e.g. a `foo.default.json`) to their actual, usually git-ignored, filename (`foo.json`), so a fresh checkout gets working local config in one step.',
 		url: 'https://www.npmjs.com/package/set-defaults',
 		tags: ['library'],
 	},
@@ -393,8 +396,9 @@ export const projects: Project[] = [
 	{
 		id: 'forge-deploy',
 		name: 'forge-deploy',
-		title: 'A cli that goes along a set of soldity contract to keep track of deployments by…',
-		description: 'A cli that goes along a set of soldity contract to keep track of deployments by name in forge.',
+		title: 'Track and reuse named contract deployments in Foundry',
+		description:
+			'A CLI and companion contracts that keep track of Foundry (forge) deployments by name and let you reuse them in Solidity, bringing a hardhat-deploy-style deployment system to Foundry with the minimal set of functions to make it elegant.',
 		url: 'https://www.npmjs.com/package/forge-deploy',
 		sourcecode: 'https://github.com/wighawag/forge-deploy',
 		tags: ['library', 'web3'],
@@ -402,8 +406,9 @@ export const projects: Project[] = [
 	{
 		id: 'forge-exec',
 		name: 'forge-exec',
-		title: 'Execute programs from forge with an open 2-way communication channel between bot…',
-		description: 'Execute programs from forge with an open 2-way communication channel between both.',
+		title: 'Run external programs from Forge over a 2-way channel',
+		description:
+			'Lets a Foundry (forge) script execute an external program and talk to it over an open two-way communication channel, so a Solidity test or deploy script can drive and exchange data with tooling outside the EVM.',
 		url: 'https://www.npmjs.com/package/forge-exec',
 		sourcecode: 'https://github.com/wighawag/forge-exec',
 		tags: ['library', 'web3'],
@@ -429,8 +434,9 @@ export const projects: Project[] = [
 	{
 		id: 'remote-sql',
 		name: 'remote-sql',
-		title: 'TypeScript interface for remote SQL databases with batch transaction support',
-		description: 'TypeScript interface for remote SQL databases with batch transaction support',
+		title: 'A unified TypeScript interface for batch-based remote SQL',
+		description:
+			'A type-safe TypeScript interface that abstracts remote SQL databases which only support batch transactions, with prepared statements and parameter binding and ready-made backends for Cloudflare D1 and LibSQL behind one common API.',
 		url: 'https://www.npmjs.com/package/remote-sql',
 		sourcecode: 'https://github.com/wighawag/remote-sql',
 		tags: ['library'],
@@ -438,48 +444,54 @@ export const projects: Project[] = [
 	{
 		id: 'remote-procedure-call',
 		name: 'remote-procedure-call',
-		title: 'A TypeScript library providing utilities for JSON-RPC clients with optional rate…',
-		description: 'A TypeScript library providing utilities for JSON-RPC clients with optional rate-limiting.',
+		title: 'Type-safe JSON-RPC clients with optional rate-limiting',
+		description:
+			'A TypeScript library for building JSON-RPC clients with full type safety (pass a method map and every call is typed), plus error handling and optional rate-limiting, offered as both a curried and a proxied API.',
 		url: 'https://www.npmjs.com/package/remote-procedure-call',
 		tags: ['library'],
 	},
 	{
 		id: 'synqable',
 		name: 'synqable',
-		title: 'A TypeScript library for building syncable, local-first stores with multi-accoun…',
-		description: 'A TypeScript library for building syncable, local-first stores with multi-account support, offline-first ops and CRDT-style conflict resolution.',
+		title: 'Build syncable, local-first stores with CRDT conflict resolution',
+		description:
+			'A TypeScript library for building local-first stores: data lives locally and syncs to a server when available, with last-writer-wins CRDT merges, multi-account switching, a type-safe schema, and pluggable storage. Works as a Svelte store out of the box.',
 		url: 'https://www.npmjs.com/package/synqable',
 		tags: ['library'],
 	},
 	{
 		id: 'purgatory',
 		name: 'purgatory',
-		title: 'A local mempool proxy for Ethereum that intercepts, holds and controls transacti…',
-		description: 'A local mempool proxy for Ethereum that intercepts, holds and controls transaction forwarding to upstream nodes. Great for debugging and testing.',
+		title: 'A local mempool proxy to intercept and hold Ethereum transactions',
+		description:
+			'An RPC proxy that sits between your app and an Ethereum node: it intercepts `eth_sendRawTransaction`, holds transactions in a local mempool, and gives you full control (including gas-price filtering) over when and how they are forwarded upstream. Ideal for debugging and testing mempool behavior.',
 		url: 'https://www.npmjs.com/package/purgatory',
 		tags: ['library', 'web3'],
 	},
 	{
 		id: 'prepare-for-web',
 		name: 'prepare-for-web',
-		title: 'cli to prepare web folder with favicons / pwa files, etc..., based on a configur…',
-		description: 'cli to prepare web folder with favicons / pwa files, etc..., based on a configuration file',
+		title: 'Prepare a web folder with favicons and PWA files from a config',
+		description:
+			'A CLI that prepares a web output folder from a configuration file: generating favicons, PWA manifest files and related assets in one step so a build is ready to ship.',
 		url: 'https://www.npmjs.com/package/prepare-for-web',
 		tags: ['library', 'web'],
 	},
 	{
 		id: 'dotenv-set',
 		name: 'dotenv-set',
-		title: 'load multiple env files based on mode',
-		description: 'load multiple env files based on mode',
+		title: 'Load multiple .env files based on the current mode',
+		description:
+			'Loads several .env files at once, layered by the active mode (e.g. base, then mode-specific, then local), so an app picks up the right environment for development, staging or production without hand-managing which file wins.',
 		url: 'https://www.npmjs.com/package/dotenv-set',
 		tags: ['library'],
 	},
 	{
 		id: 'radiate',
 		name: 'radiate',
-		title: 'A minimal, type-safe event emitter for TypeScript with zero dependencies',
-		description: 'A minimal, type-safe event emitter for TypeScript with zero dependencies',
+		title: 'A minimal, type-safe event emitter for TypeScript',
+		description:
+			'A tiny, tree-shakeable, zero-dependency event emitter for TypeScript with fully typed event maps and listeners and a simple `on` / `off` / `once` / `emit` API. The event-emission core behind observator.',
 		url: 'https://www.npmjs.com/package/radiate',
 		sourcecode: 'https://github.com/wighawag/radiate',
 		tags: ['library'],
@@ -487,8 +499,9 @@ export const projects: Project[] = [
 	{
 		id: 'ethereum-tx-observer',
 		name: 'ethereum-tx-observer',
-		title: 'A lightweight TypeScript library for tracking and monitoring Ethereum transactio…',
-		description: 'A lightweight TypeScript library for tracking and monitoring Ethereum transactions throughout their lifecycle with reactive updates',
+		title: 'Track Ethereum transactions through their lifecycle, reactively',
+		description:
+			'A lightweight TypeScript library that tracks Ethereum transactions across their whole lifecycle (pending, mined, confirmed, dropped) and emits reactive updates as their status changes. Now part of the etherkit collection as @etherkit/tx-observer.',
 		url: 'https://www.npmjs.com/package/ethereum-tx-observer',
 		sourcecode: 'https://github.com/wighawag/ethereum-tx-observer',
 		tags: ['library', 'web3'],
@@ -496,7 +509,7 @@ export const projects: Project[] = [
 	{
 		id: 'webveil',
 		name: 'webveil',
-		title: 'Anonymous-capable, self-hosted, account-free web search and fetch for agents. CL…',
+		title: 'Anonymous-capable, self-hosted, account-free web search and fetch for agents',
 		description: 'Anonymous-capable, self-hosted, account-free web search and fetch for agents. CLI + MCP (built on incur), pi-agnostic. Swappable backend and egress (direct, http proxy, socks5/Tor).',
 		url: 'https://www.npmjs.com/package/webveil',
 		sourcecode: 'https://github.com/wighawag/webveil',
@@ -533,8 +546,9 @@ export const projects: Project[] = [
 	{
 		id: 'observator',
 		name: 'observator',
-		title: 'Type-safe observable store that emits events for each top-level field change wit…',
-		description: 'Type-safe observable store that emits events for each top-level field change with JSON Patch arrays.',
+		title: 'A type-safe observable store that emits JSON Patch on each change',
+		description:
+			'A type-safe observable store that emits an event for each top-level field change, with the callback receiving a JSON Patch (RFC 6902) array. Supports fine-grained keyed and value-based subscriptions and id-based array tracking. Built on patch-recorder and radiate.',
 		url: 'https://www.npmjs.com/package/observator',
 		sourcecode: 'https://github.com/wighawag/observator',
 		tags: ['library'],
@@ -560,8 +574,9 @@ export const projects: Project[] = [
 	{
 		id: 'picopilot',
 		name: 'picopilot',
-		title: 'An agent-first toolchain for PICO-8 game development, built on the incur CLI fra…',
-		description: 'An agent-first toolchain for PICO-8 game development, built on the incur CLI framework.',
+		title: 'An agent-first toolchain for PICO-8 game development',
+		description:
+			'An agent-first toolchain that makes PICO-8 game development easy with an LLM, built on the incur CLI framework: text-based tools for sprites, SFX/music, running, playtesting and exporting a cart, all designed to be driven by a coding agent.',
 		url: 'https://www.npmjs.com/package/picopilot',
 		sourcecode: 'https://github.com/wighawag/picopilot',
 		tags: ['tooling'],
