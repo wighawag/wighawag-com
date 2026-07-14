@@ -34,7 +34,7 @@
 	clickable.
 -->
 <Card.Root
-	class="hover:border-primary/50 focus-within:border-primary/50 relative flex h-full flex-col transition-colors"
+	class="hover:border-primary/50 focus-within:border-primary/50 relative flex h-full flex-col overflow-hidden transition-colors"
 >
 	<a
 		{href}
@@ -43,6 +43,19 @@
 		class="absolute inset-0 z-0 rounded-xl focus:outline-none"
 		aria-label={`${cta} ${project.name}`}
 	></a>
+
+	{#if project.image}
+		<!-- edge-to-edge thumbnail: pull up over the card's top py-6 -->
+		<div class="-mt-6 mb-2 aspect-[2/1] w-full overflow-hidden">
+			<img
+				src={project.image}
+				alt={project.name}
+				class="h-full w-full object-cover"
+				style="image-rendering: pixelated;"
+				loading="lazy"
+			/>
+		</div>
+	{/if}
 
 	<Card.Header>
 		<div class="flex items-start justify-between gap-2">

@@ -63,6 +63,9 @@ export interface Project {
 	buildPath?: string;
 	/** for kind: 'embed', full-page takeover or hub-wrapped iframe (default 'full') */
 	frame?: EmbedFrame;
+	/** optional thumbnail (relative to static/, e.g. /images/portfolio/x.png). When
+	 *  omitted the card stays text-only (no forced generic image). */
+	image?: string;
 	/** optional tags for filtering / grouping */
 	tags?: string[];
 	/** show prominently at the top of the hub */
@@ -103,6 +106,7 @@ export const projects: Project[] = [
 		description:
 			'An unstoppable game of strategy and diplomacy running on the EVM. It allows players to collaborate through on-chain alliances while remaining sovereign. A first of its kind.',
 		url: 'https://conquest.game',
+		image: '/images/portfolio/conquest-preview.png',
 		featured: true,
 		tags: ['game'],
 	},
@@ -114,6 +118,7 @@ export const projects: Project[] = [
 			'A persistent and permission-less game where a set of colors compete for the control of the board.',
 		url: 'https://stratagems.world',
 		sourcecode: 'https://github.com/wighawag/stratagems',
+		image: '/images/portfolio/stratagems-preview.png',
 		featured: true,
 		tags: ['game'],
 	},
