@@ -83,6 +83,7 @@ export const projects: Project[] = [
 		kind: 'embed',
 		buildPath: '../dorfl/website/build',
 		// frame defaults to 'docked' (banner on top, site fills the rest)
+		image: '/images/portfolio/dorfl-preview.png',
 		sourcecode: 'https://github.com/wighawag/dorfl',
 		featured: true,
 		tags: ['tooling', 'agents'],
