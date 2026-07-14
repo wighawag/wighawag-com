@@ -97,6 +97,7 @@ export const projects: Project[] = [
 		url: 'https://fuzd.dev',
 		sourcecode: 'https://github.com/wighawag/fuzd',
 		tags: ['tooling', 'web3'],
+		// not featured (no thumbnail yet)
 	},
 
 	// --- projects with their own site: link/redirect ------------------------
@@ -131,6 +132,8 @@ export const projects: Project[] = [
 			'One of the first games fully running on the EVM. It let players explore (and generate) a dungeon to discover monsters and loot.',
 		url: 'https://ethernal.world',
 		sourcecode: 'https://github.com/0xgen0/ethernal',
+		image: '/images/portfolio/ethernal-preview.png',
+		featured: true,
 		tags: ['game'],
 	},
 	{
@@ -161,6 +164,8 @@ export const projects: Project[] = [
 			'A template to build production-ready decentralised applications with full support for IPFS. It combines the best tools out there including viem, hardhat and svelte.',
 		url: 'https://jolly-roger.eth.limo',
 		sourcecode: 'https://github.com/wighawag/jolly-roger',
+		image: '/images/portfolio/jolly-roger-preview.png',
+		featured: true,
 		tags: ['tooling'],
 	},
 	{
@@ -171,16 +176,6 @@ export const projects: Project[] = [
 			'One of the oldest game studios in the blockchain gaming space. It created the first game playable with Metamask back in 2016.',
 		url: 'https://etherplay.io',
 		tags: ['studio'],
-	},
-	{
-		id: 'sandbox',
-		name: 'Sandbox',
-		title: 'Voxel Virtual World With NFTs',
-		description:
-			'A voxel-based virtual world where game items and characters are NFTs. I was in charge of the smart contract development.',
-		url: 'https://sandbox.game',
-		sourcecode: 'https://github.com/thesandboxgame/sandbox-smart-contracts',
-		tags: ['game'],
 	},
 	{
 		id: 'mystery-market',
@@ -249,6 +244,7 @@ export const projects: Project[] = [
 		description:
 			'The hardhat plugin of choice to deploy contracts on the various EVM chains. It boasts a multitude of features, including Hot Contract Replacement and safe retries.',
 		sourcecode: 'https://github.com/wighawag/hardhat-deploy',
+		image: '/images/portfolio/hardhat-deploy-preview.png',
 		featured: true,
 		tags: ['tooling'],
 	},
