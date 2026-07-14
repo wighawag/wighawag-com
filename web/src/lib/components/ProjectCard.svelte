@@ -1,21 +1,24 @@
 <script lang="ts">
-	import {type Project, resolveKind, resolveFrame} from '$lib/data/projects';
+	import {type Project, resolveKind, resolveFrame, redirectTarget} from '$lib/data/projects';
 	import * as Card from '$lib/shadcn/ui/card';
 	import {Badge} from '$lib/shadcn/ui/badge';
 
 	let {project}: {project: Project} = $props();
 
 	const kind = $derived(resolveKind(project));
-
-	// Every project has a valid hub URL at /<id>. The card always links there:
-	//  - redirect          -> /<id> is a hub page that bounces to url/source
-	//  - embed docked/inline-> /<id> is our banner + the site (same tab)
-	//  - embed full        -> /<id> IS the hosted site (new tab: no banner there)
-	//  - page              -> /<id> is a hub details page (same tab)
-	const href = $derived(`/${project.id}`);
-	// Only full-page embeds lack our banner, so open those in a new tab.
 	const fullEmbed = $derived(kind === 'embed' && resolveFrame(project) === 'full');
-	const external = $derived(fullEmbed);
+
+	// Where the card links:
+	//  - redirect          -> straight to the external target (new tab), skipping
+	//                         the /<id> bounce page (which still exists for typed
+	//                         or shared wighawag.com/<id> URLs).
+	//  - embed full        -> the hosted site at /<id> (new tab: no banner there).
+	//  - embed docked/inline-> /<id> (our banner + the site, same tab).
+	//  - page              -> /<id> (hub details page, same tab).
+	const href = $derived(
+		kind === 'redirect' ? (redirectTarget(project) ?? `/${project.id}`) : `/${project.id}`
+	);
+	const external = $derived(kind === 'redirect' || fullEmbed);
 
 	const kindLabel = $derived(
 		kind === 'embed' ? 'hosted here' : kind === 'page' ? 'details' : 'external'
