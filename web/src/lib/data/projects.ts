@@ -207,6 +207,15 @@ export const projects: Project[] = [
 		tags: ['tooling'],
 	},
 	{
+		id: 'catacombs',
+		name: 'Catacombs',
+		title: 'A fully decentralised dungeon game',
+		description:
+			'A fully decentralised dungeon crawler where players enter at their own risk. Built as a fully on-chain, decentralised app and game, with pixel art by VEXED.',
+		sourcecode: 'https://github.com/wighawag/catacombs',
+		tags: ['game', 'onchain'],
+	},
+	{
 		id: 'duel-in-the-dark',
 		name: 'Duel In The Dark',
 		title: 'A hidden-information duel secured by ZK proofs',
@@ -238,6 +247,15 @@ export const projects: Project[] = [
 		tags: ['tooling', 'privacy', 'cli'],
 	},
 	{
+		id: 'netcage',
+		name: 'netcage',
+		title: 'Run any containerized tool with its egress forced through a proxy, fail-closed',
+		description:
+			'Wraps a container image and command so ALL of its TCP and DNS egress is forced through a SOCKS5h proxy by the network layer (not the tool\'s own proxy awareness), fail-closed: if the proxy is unreachable, traffic is dropped, never sent to the host network. Ships a verify leak-test that proves no traffic escapes the proxy.',
+		sourcecode: 'https://github.com/wighawag/netcage',
+		tags: ['tooling', 'privacy', 'cli'],
+	},
+	{
 		id: 'hardhat-deploy',
 		name: 'hardhat-deploy',
 		title: 'Hardhat plugin for contract deployment and testing',
@@ -247,6 +265,53 @@ export const projects: Project[] = [
 		image: '/images/portfolio/hardhat-deploy-preview.png',
 		featured: true,
 		tags: ['tooling'],
+	},
+
+	// --- agent & developer tooling (home = repo) ----------------------------
+	{
+		id: 'webhands',
+		name: 'webhands',
+		title: 'Let your AI agent drive a real, logged-in browser on your own machine',
+		description:
+			'A small CLI (and MCP server) that gives an agent hands on a real Chromium browser. It reuses a browser YOU logged into yourself, on your machine and your IP, so the agent can read and act on the web apps you already use, via composable page verbs (goto, snapshot, click, type, eval, script, wait).',
+		sourcecode: 'https://github.com/wighawag/webhands',
+		tags: ['tooling', 'agents'],
+	},
+	{
+		id: 'distilly',
+		name: 'distilly',
+		title: 'Distill HTML into clean, token-efficient markdown for agents',
+		description:
+			'Turns HTML into clean, token-efficient markdown for AI agents. The main entry point is pure and local: you hand it HTML you already have and it returns markdown, with no network I/O by default and adjustable output sizes.',
+		sourcecode: 'https://github.com/wighawag/distilly',
+		tags: ['tooling', 'agents'],
+	},
+	{
+		id: 'wherever',
+		name: 'Wherever',
+		title: 'Multi-session remote control for the pi coding agent',
+		description:
+			'A modern, multi-session remote control platform for the pi coding agent: a standalone server, a web dashboard, and a CLI bridge extension. Manage many pi sessions concurrently across your workspace directories from the browser while your terminal CLI stays synced in real time.',
+		sourcecode: 'https://github.com/wighawag/wherever',
+		tags: ['tooling', 'agents'],
+	},
+	{
+		id: 'iamhuman',
+		name: 'iamhuman',
+		title: 'An AI-driven CAPTCHA red-team and benchmarking toolkit',
+		description:
+			'A modular, AI-driven toolkit for benchmarking CAPTCHA defenses against live challenges (hCaptcha first). A shared perceive/plan/act core is driven by interchangeable front-ends (a browser extension and a Playwright driver) with pluggable solver brains. For authorized security testing only.',
+		sourcecode: 'https://github.com/wighawag/iamhuman',
+		tags: ['tooling', 'security'],
+	},
+	{
+		id: 'skillfinder',
+		name: 'skillfinder',
+		title: 'Interactively link AI skills into a target directory via symlinks',
+		description:
+			'A CLI that recursively discovers AI skills (any directory containing a SKILL.md) under a source root, then lets you interactively toggle which ones are symlinked into a target directory (default ~/.agents/skills), grouped by their folder hierarchy.',
+		sourcecode: 'https://github.com/wighawag/find-skills',
+		tags: ['tooling', 'cli', 'agents'],
 	},
 
 	// --- npm packages: standalone libraries & CLIs (home = npm / repo) -------
@@ -262,8 +327,9 @@ export const projects: Project[] = [
 	{
 		id: 'named-logs',
 		name: 'named-logs',
-		title: 'minimal logging facet for libraries',
-		description: 'minimal logging facet for libraries',
+		title: 'A minimal logging facade for libraries',
+		description:
+			'A tiny, zero-cost logging facade a library can depend on without imposing a logger on its users: the library logs through named-logs, and the host app decides at runtime whether (and how) those logs are shown by plugging in an implementation like named-logs-console.',
 		url: 'https://www.npmjs.com/package/named-logs',
 		sourcecode: 'https://github.com/wighawag/named-logs',
 		tags: ['library'],
@@ -271,8 +337,9 @@ export const projects: Project[] = [
 	{
 		id: 'named-logs-console',
 		name: 'named-logs-console',
-		title: 'console logger using named-logs facade for minimal lib overhead with full contro…',
-		description: 'console logger using named-logs facade for minimal lib overhead with full control',
+		title: 'A console implementation of the named-logs facade',
+		description:
+			'The console-backed implementation of the named-logs facade: it routes every log call to the browser/node console while preserving the original file and line, and supports per-namespace filtering (like debug) and log levels, so an app gets full control over library logging.',
 		url: 'https://www.npmjs.com/package/named-logs-console',
 		sourcecode: 'https://github.com/wighawag/named-logs-console',
 		tags: ['library'],
@@ -280,16 +347,18 @@ export const projects: Project[] = [
 	{
 		id: 'ldenv',
 		name: 'ldenv',
-		title: 'load multiple env files based on mode',
-		description: 'load multiple env files based on mode',
+		title: 'Load .env files by mode and run a command with them set',
+		description:
+			'Both a CLI and an importable module: it loads your .env / .env.local (and mode-specific) files and runs a command with that environment set, and can even resolve variable references directly inside the command line itself.',
 		url: 'https://www.npmjs.com/package/ldenv',
-		tags: ['library'],
+		tags: ['library', 'cli'],
 	},
 	{
 		id: 'ipfs-gateway-emulator',
 		name: 'ipfs-gateway-emulator',
-		title: 'A server emulating ipfs gateway behavior forked from local-web-server',
-		description: 'A server emulating ipfs gateway behavior forked from local-web-server',
+		title: 'A local dev server that emulates IPFS gateway behavior',
+		description:
+			'A local static server (built on lws / local-web-server) that emulates how an IPFS gateway serves a site: trailing-slash redirects and /ipfs/<hash> URLs, so you can test an IPFS-bound build locally before you pin it and be confident the paths resolve.',
 		url: 'https://www.npmjs.com/package/ipfs-gateway-emulator',
 		sourcecode: 'https://github.com/wighawag/local-web-server',
 		tags: ['library', 'web'],
@@ -314,11 +383,12 @@ export const projects: Project[] = [
 	{
 		id: 'as-soon',
 		name: 'as-soon',
-		title: 'watch and execute',
-		description: 'watch and execute',
+		title: 'Watch files and run a command as soon as they change',
+		description:
+			'A lightweight file watcher that runs a command as soon as watched files or directories change, with debounced execution, support for watching files that do not exist yet, and automatic re-subscription when a watched directory is deleted and recreated. Handy for rebuild/test/restart dev loops.',
 		url: 'https://www.npmjs.com/package/as-soon',
 		sourcecode: 'https://github.com/wighawag/as-soon',
-		tags: ['library'],
+		tags: ['library', 'cli'],
 	},
 	{
 		id: 'forge-deploy',
@@ -341,16 +411,18 @@ export const projects: Project[] = [
 	{
 		id: 'solidity-kit',
 		name: 'solidity-kit',
-		title: 'A set of base solidity contracts and utilities.',
-		description: 'A set of base solidity contracts and utilities.',
+		title: 'Base Solidity contracts and utilities',
+		description:
+			'A set of reusable base Solidity contracts and utilities: ERC20 (with ERC2612 permit), ERC721 (with ERC4494 and on-chain tokenURI helpers), ERC165 and ERC173 building blocks, plus utilities like Multicall and a Guardian, ready to build production token contracts on.',
 		url: 'https://www.npmjs.com/package/solidity-kit',
 		tags: ['library', 'web3'],
 	},
 	{
 		id: 'solidity-proxy',
 		name: 'solidity-proxy',
-		title: 'Proxy contracts, including immutable router',
-		description: 'Proxy contracts, including immutable router',
+		title: 'Upgradeable proxy contracts, including an immutable router',
+		description:
+			'A collection of Solidity proxy patterns for upgradeable contracts: ERC1967 storage, ERC173 ownership, a Diamond (multi-facet) implementation, and an immutable router that dispatches calls to fixed implementations without a mutable storage slot.',
 		url: 'https://www.npmjs.com/package/solidity-proxy',
 		tags: ['library', 'web3'],
 	},
@@ -433,34 +505,30 @@ export const projects: Project[] = [
 	{
 		id: 'eip-1193',
 		name: 'eip-1193',
-		title: 'Types for EIP-1193 ethereum provider',
-		description: 'Types for EIP-1193 ethereum provider',
+		title: 'TypeScript types for the EIP-1193 Ethereum provider',
+		description:
+			'A dependency-free set of TypeScript type definitions for the EIP-1193 Ethereum provider interface (the request/event contract every wallet and dapp speaks), so your code can talk to any injected provider with full type safety.',
 		url: 'https://www.npmjs.com/package/eip-1193',
 		tags: ['library', 'web3'],
 	},
 	{
 		id: 'ethereum-indexer',
 		name: 'ethereum-indexer',
-		title: 'A lightweight, modular Ethereum event indexer that runs anywhere (browser, node,…',
-		description: 'A lightweight, modular Ethereum event indexer that runs anywhere (browser, node, workers) with pluggable processors and stores.',
+		title: 'A lightweight, modular Ethereum event indexer that runs anywhere',
+		description:
+			'A lightweight, modular Ethereum event indexer that runs anywhere JavaScript does (browser, node, or workers). You supply a processor that folds contract events into state and a store to persist it, and it handles the fetch/reorg/replay loop, so an app can index directly on the client with no backend.',
 		url: 'https://www.npmjs.com/package/ethereum-indexer',
 		tags: ['library', 'web3'],
 	},
 	{
 		id: 'missiv',
 		name: 'missiv',
-		title: 'A messaging system for ethereum addresses',
-		description: 'A messaging system for ethereum addresses',
+		title: 'A messaging system for Ethereum accounts',
+		description:
+			'Lets Ethereum accounts send each other encrypted messages, stored by a backend (Bun or Cloudflare Workers) and retrieved by clients, with real-time delivery over WebSockets. When a recipient has no public key on record yet, the sender can reach them with a clear-text introduction to make first contact.',
 		url: 'https://www.npmjs.com/package/missiv',
-		tags: ['library'],
-	},
-	{
-		id: 'zellij-launcher',
-		name: 'zellij-launcher',
-		title: 'launch zellij and handle EXITED sessions',
-		description: 'launch zellij and handle EXITED sessions',
-		url: 'https://www.npmjs.com/package/zellij-launcher',
-		tags: ['library'],
+		sourcecode: 'https://github.com/wighawag/missiv',
+		tags: ['library', 'web3'],
 	},
 	{
 		id: 'observator',
@@ -469,6 +537,24 @@ export const projects: Project[] = [
 		description: 'Type-safe observable store that emits events for each top-level field change with JSON Patch arrays.',
 		url: 'https://www.npmjs.com/package/observator',
 		sourcecode: 'https://github.com/wighawag/observator',
+		tags: ['library'],
+	},
+	{
+		id: 'unisig',
+		name: 'unisig',
+		title: 'Universal signals: a facade over any signal library',
+		description:
+			'A framework-agnostic, zero-dependency facade over any signal library\'s reactive primitives (reactive, signal, effect), with pluggable adapters for Svelte 5 and Solid.js so libraries can stay reactivity-agnostic.',
+		sourcecode: 'https://github.com/wighawag/unisig',
+		tags: ['library'],
+	},
+	{
+		id: 'schema-for',
+		name: 'schema-for',
+		title: 'Pin a Zod schema to your canonical TypeScript types by exact identity',
+		description:
+			'A tiny, zero-dependency Zod 4 helper that forces, at compile time, a schema\'s input and output types to be EXACTLY your hand-written canonical types (not just assignable), so it catches extra keys and narrowed values the usual annotation lets through. Transform-aware and zero runtime cost.',
+		sourcecode: 'https://github.com/wighawag/schema-for',
 		tags: ['library'],
 	},
 	{
