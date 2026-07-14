@@ -1,0 +1,12 @@
+# environment variables
+.env*.local
+
+# node modules
+node_modules/
+
+# build output
+web/build/
+web/.svelte-kit/
+
+.vscode/*
+!.vscode/*.default

@@ -1,0 +1,52 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # ------------------------------------------------------------------
+      # Embedded projects: each `kind: 'embed'` entry in
+      # web/src/lib/data/projects.ts expects a sibling checkout at its
+      # `buildPath` (e.g. ../dorfl/website/build). Clone + build them here so
+      # the post-build embed step can copy their output into build/<id>/.
+      #
+      # Keep this list in sync with the embed entries in the manifest.
+      # ------------------------------------------------------------------
+      - name: Build embedded project — dorfl
+        run: |
+          git clone --depth 1 https://github.com/wighawag/dorfl.git ../dorfl
+          cd ../dorfl
+          pnpm install --frozen-lockfile
+          pnpm --filter ./website build || pnpm -C website build
+
+      - name: Install hub deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Build hub (strict embeds)
+        env:
+          # fail the build if any declared embed project's build is missing
+          EMBED_STRICT: '1'
+        run: pnpm build
+
+      - name: Check
+        run: pnpm --filter ./web check
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/build
